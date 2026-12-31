@@ -78,7 +78,7 @@ The priority is a dependable two-player campaign before expanding multiplayer fe
 - [Contributing](https://github.com/The-Power-0/OdysseyLocalCoop/blob/main/CONTRIBUTING.md)
 - [Build and package workflow](https://github.com/The-Power-0/OdysseyLocalCoop/blob/main/.github/workflows/build.yml)
 
-<details>
+<details markdown="1">
 <summary>Build from source</summary>
 
 Clone the repository with its pinned ExLaunch submodule:

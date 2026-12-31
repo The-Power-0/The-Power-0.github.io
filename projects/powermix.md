@@ -33,7 +33,7 @@ For two players on the same private network, PowerMix adds direct LAN voice with
 | Choose PowerMix audio devices in your game | [Installation](#installation) |
 | Check how latency and virtual audio work | [Architecture & performance](#architecture--performance) |
 
-## Download
+## Download {#download}
 
 **[PowerMix 0.12.0 Alpha — Windows x64 Setup](https://github.com/The-Power-0/PowerMix/releases/download/v0.12.0-alpha/PowerMix-0.12.0-alpha-Setup-x64.exe)**
 
@@ -45,7 +45,7 @@ For two players on the same private network, PowerMix adds direct LAN voice with
 
 The [0.12.0 release workflow](https://github.com/The-Power-0/PowerMix/actions/runs/52166679867) passed native Windows compilation, automated regression tests, companion tests, dependency verification and private signing. This is an **alpha test release**, not a certified or publicly trusted Windows application. Physical endpoint renaming, crash recovery and combined in-game audio performance still require verification.
 
-<details>
+<details markdown="1">
 <summary><strong>Installer, signature and dependency details</strong></summary>
 
 - The installer, PowerMix.exe and PowerMixLocalUI.exe use The-Power-0's private, self-signed Authenticode certificate. This is not a publicly trusted publisher identity. SmartScreen may still warn, and the certificate is not automatically added to Windows trust stores. Consult the [signing notes](https://github.com/The-Power-0/PowerMix/blob/development/mixamp-release/docs/PRIVATE-SIGNING.md) and independently verify the certificate fingerprint before choosing to trust it.
@@ -55,7 +55,7 @@ The [0.12.0 release workflow](https://github.com/The-Power-0/PowerMix/actions/ru
 
 </details>
 
-## Features
+## Features {#features}
 
 | Feature | Experience |
 | --- | --- |
@@ -95,7 +95,7 @@ flowchart LR
 
 The incoming game and LAN audio are not deliberately mixed into the virtual microphone. PowerMix does not inject code into CS2 or interact with game memory; it operates through normal Windows audio devices. Game compatibility and competitive-platform approval are not implied.
 
-### LAN voice & rooms
+### LAN voice & rooms {#lan-voice--rooms}
 
 **Two PCs. One room code. No voice server.**
 
@@ -109,7 +109,7 @@ Local game mixing continues while waiting for the other player. If discovery is 
 
 LAN voice is currently unencrypted and room codes are discovery identifiers, not authentication credentials. Use only a trusted private LAN, allow Windows firewall access for private networks when needed, and do not port-forward the service.
 
-## Installation
+## Installation {#installation}
 
 1. Download the release installer and verify its checksum.
 2. Run Setup. Keep the default installation directory for endpoint branding and approve signed USB/IP dependency installation if needed. Reboot if prompted.
@@ -143,7 +143,7 @@ The 0.7.0 naming step uses the existing elevated attach broker in the default Pr
 
 Physical audio format support and exclusive-mode availability vary by device. Exclusive streams can prevent other applications from opening the same physical headset directly while mixing is active. Re-select physical devices if you change headsets; after shutting down virtual audio, restore your normal game audio device as needed.
 
-## Architecture & performance
+## Architecture & performance {#architecture--performance}
 
 PowerMix is designed to leave the game's resources for the game itself.
 
@@ -190,7 +190,7 @@ PowerMix's own source is licensed under [MIT](https://github.com/The-Power-0/Pow
 
 ---
 
-<div align="center">
+<div class="doc-callout" markdown="1">
 
 **PowerMix** · Built for playing together.
 

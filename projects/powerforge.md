@@ -34,9 +34,9 @@ PowerForge is a **Windows laptop cooling and hardware-management utility** being
 | Check your laptop or plan a migration | [Compatibility](#compatibility) and [installation & migration](#installation--migration). |
 | Build or diagnose the alpha | [Development](#development) and [diagnostics](#diagnostics--support). |
 
-## Release status
+## Release status {#release-status}
 
-> [!WARNING]
+> **Warning:**
 > Upstream redistribution permission is unresolved. No new project-wide license is granted. New public binary distribution is on hold under the [licensing policy](https://github.com/The-Power-0/PowerForge/blob/main/LICENSING.md); existing artifacts have not been cleared by this notice.
 
 
@@ -56,7 +56,7 @@ The [0.2.0-alpha.1 release](https://github.com/The-Power-0/PowerForge/releases/t
 
 See [GitHub Releases](https://github.com/The-Power-0/PowerForge/releases) for any public artifacts. This README does not advertise the alpha as a stable or production-ready installer.
 
-<details>
+<details markdown="1">
 <summary><strong>Repository layout and historical initial candidate</strong></summary>
 
 | Branch | Purpose |
@@ -84,7 +84,7 @@ The initial candidate was prepared as a draft. For the newer native-engine alpha
 
 Actual hardware behavior remains unverified. Custom reinforcement remains enabled for unverified firmware; no FPS or thermal-safety guarantee is claimed. Earlier candidate details in the rest of this guide describe historical architecture where marked.
 
-## Features
+## Features {#features}
 
 | | |
 | --- | --- |
@@ -101,7 +101,7 @@ Actual hardware behavior remains unverified. Custom reinforcement remains enable
 
 The inherited charging cap and boot-image screens are not evidence that all displayed hardware settings are implemented on every laptop. EFI boot-logo writes are blocked on the interactive service pipe in the PowerForge checkpoint. Treat unsupported or unavailable controls as such.
 
-## Fan control
+## Fan control {#fan-control}
 
 PowerForge retains the purpose of AeroForge's hardware controller while reworking how fan requests, status and background work are handled.
 
@@ -113,7 +113,7 @@ PowerForge retains the purpose of AeroForge's hardware controller while reworkin
 
 Service acceptance, the requested mode, and measured physical fan RPM are separate concepts. A successful command response alone does **not** prove the fans changed speed. Check live temperatures and RPM when validating controls.
 
-<details>
+<details markdown="1">
 <summary><strong>Fan response, sensor handling and startup</strong></summary>
 
 - The service's direct Acer control path uses the inherited `AcerGamingFunction` interface on supported hardware; it does not require NitroSense's proprietary local socket for fan writes.
@@ -128,7 +128,7 @@ Never disable firmware thermal safeguards. Validate Auto, Max, Custom, cold boot
 
 </details>
 
-## Gaming Mode
+## Gaming Mode {#gaming-mode}
 
 **Reduce nonessential background monitoring without modifying the game or relaxing cooling control.**
 
@@ -142,7 +142,7 @@ Gaming Mode is optional and disabled by default in the alpha. In supported Auto 
 | Auto mode game detection | Read-only executable-name check every 5 seconds |
 | Custom fan-control cadence | Unchanged |
 
-<details>
+<details markdown="1">
 <summary><strong>Configuration in the development candidate</strong></summary>
 
 The service reads an administrator-owned configuration file at startup:
@@ -166,9 +166,9 @@ PowerForge does not inject code into games, change game files, disable Defender,
 
 </details>
 
-## Architecture & performance
+## Architecture & performance {#architecture--performance}
 
-<div align="center">
+<div class="doc-callout" markdown="1">
 
 **POWERFORGE DESKTOP UI** ↔ **LOCAL NAMED PIPE** ↔ **POWERFORGE SERVICE** ↔ **SUPPORTED HARDWARE INTERFACES**
 
@@ -176,7 +176,7 @@ PowerForge does not inject code into games, change game files, disable Defender,
 
 PowerForge separates interactive UI work from hardware control. The development branch replaces the inherited repeated telemetry snapshot file writes with in-memory worker snapshots and an aggregate named-pipe request.
 
-<details>
+<details markdown="1">
 <summary><strong>Service design, polling, persistence and hardware interfaces</strong></summary>
 
 | Component | Implementation |
@@ -198,7 +198,7 @@ The project aims to lower unnecessary CPU and I/O activity, not promise a specif
 
 </details>
 
-## Compatibility
+## Compatibility {#compatibility}
 
 PowerForge's first target is the **Acer Nitro V 15 ANV15-51**.
 
@@ -213,11 +213,11 @@ PowerForge's first target is the **Acer Nitro V 15 ANV15-51**.
 
 This is the intended validation configuration, **not** a certified compatibility list. Other Nitro models, Predator systems and non-Acer laptops are not guaranteed to work. Firmware revisions, GPU configurations and Windows drivers can change available features.
 
-## Installation & migration
+## Installation & migration {#installation--migration}
 
 PowerForge is currently an experimental alpha. Do not replace a working laptop controller with an unvalidated build unless you can supervise the hardware and restore the original setup.
 
-<details>
+<details markdown="1">
 <summary><strong>Planned installation flow for the alpha setup</strong></summary>
 
 1. Review [release status](#release-status), release notes and applicable hardware limitations.
@@ -232,11 +232,11 @@ PowerForge must not operate alongside NitroSense, AeroForge or another utility t
 
 </details>
 
-## Diagnostics & support
+## Diagnostics & support {#diagnostics--support}
 
 For PowerForge-specific bugs or feedback, use the [PowerForge issue tracker](https://github.com/The-Power-0/PowerForge/issues). Include your model, Windows revision, GPU, firmware version, selected fan mode, what you expected, and what actually happened.
 
-<details>
+<details markdown="1">
 <summary><strong>Read-only service diagnostics and benchmark tooling</strong></summary>
 
 On the PowerForge development branch, check the service status and run its on-demand diagnostic export from a suitable Windows PowerShell session:
@@ -254,11 +254,11 @@ For the original AeroForge controls and diagnostics, see [upstream documentation
 
 </details>
 
-## Development
+## Development {#development}
 
 Use the **PowerForge development branch**, rather than the inherited application source on `main`, for alpha work.
 
-<details>
+<details markdown="1">
 <summary><strong>Windows build prerequisites, local commands and validation</strong></summary>
 
 Prerequisites:
@@ -323,7 +323,7 @@ The **Thermal Guardian** artwork uses a red/blue fan and metallic shield with a 
 
 These are independently maintained projects with separate compatibility, release and licensing status. No other Power project is required to use PowerForge.
 
-<div align="center">
+<div class="doc-callout" markdown="1">
 
 <img src="https://raw.githubusercontent.com/The-Power-0/PowerForge/main/assets/brand/powerforge-icon.svg" alt="PowerForge Thermal Guardian icon" width="96" />
 

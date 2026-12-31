@@ -31,11 +31,11 @@ PowerPlay is the **Fire TV Plex player**. [PowerLink](https://github.com/The-Pow
 | Trigger playback from Home Assistant | [Automation reference](#home-assistant--automations). |
 | Fix lip sync or use a legacy surround receiver | [Audio and A/V synchronization](#audio--av-synchronization). |
 
-## Download
+## Download {#download}
 
 **[Get the latest stable PowerPlay APK](https://github.com/The-Power-0/PowerPlay/releases/latest)** — open **Assets** and choose the `PowerPlay-vX.Y.Z.apk` for your Fire TV.
 
-<details>
+<details markdown="1">
 <summary><strong>Installation commands, updates and release details</strong></summary>
 
 ### [Get the latest stable PowerPlay release](https://github.com/The-Power-0/PowerPlay/releases/latest)
@@ -74,13 +74,13 @@ A matching signing certificate permits an update in place. If Android reports `I
 
 The `[4K]` library behavior is a **user-adjustable default**, not an access restriction. Manual library visibility choices are preserved.
 
-## PowerShuffle
+## PowerShuffle {#powershuffle}
 
 **Shuffle one show without losing track of what you've already seen through PowerShuffle.**
 
 On a TV show's detail page, choose **PowerShuffle** instead of ordinary Shuffle. Home Assistant keeps an independent, per-Plex-profile episode history and builds a randomized rotation from eligible episodes. Normal Plex watched status, ordinary playback, and the existing Shuffle action do **not** change PowerShuffle history.
 
-<details>
+<details markdown="1">
 <summary><strong>Skip choices, rotation rules and getting started</strong></summary>
 
 ### Two deliberate skip choices
@@ -114,20 +114,19 @@ Every Plex profile has its own progress. Starting the **same active show's** Pow
 
 </details>
 
-## PowerLink — room-to-room playback
+## PowerLink — room-to-room playback {#powerlink--room-to-room-playback}
 
-<div align="center">
+<div class="doc-callout" markdown="1">
 
 **Play in one room. Continue in another.**
 
-[![PowerLink HACS](https://img.shields.io/badge/Companion-PowerLink%20HACS-7C3AED?style=flat-square)](https://github.com/The-Power-0/PowerLink)
-[![PowerLink 0.3.0+](https://img.shields.io/badge/Compatible-PowerLink%200.3.0%2B-373047?style=flat-square)](https://github.com/The-Power-0/PowerLink/releases/latest)
+[PowerLink integration guide](/projects/powerlink/) · [PowerLink releases](https://github.com/The-Power-0/PowerLink/releases/latest)
 
 </div>
 
 PowerLink uses Home Assistant to discover **already-integrated** Fire Sticks, handle power-on routines, prepare the correct Plex media versions and transfer an ordered queue. From the player, select the **PowerLink** icon and choose a registered destination. The source is paused **only after** the destination confirms playback started.
 
-<details>
+<details markdown="1">
 <summary><strong>Transfer guarantees, quality matching and device pairing</strong></summary>
 
 - Preserves shuffled or sequential queue order and the current playback position.
@@ -139,7 +138,7 @@ PowerShuffle sessions also travel through PowerLink, preserving their cycle and 
 
 </details>
 
-## Audio & A/V synchronization
+## Audio & A/V synchronization {#audio--av-synchronization}
 
 ### Automatic lip sync calibration (2.4.0+)
 
@@ -178,11 +177,11 @@ For legacy receivers that decode original Dolby Pro Logic, enable **Settings →
 
 This is an independent, experimental implementation, not Dolby-certified. Original Pro Logic reconstructs a shared mono surround, not discrete 5.1/7.1, LFE or object-based Atmos/DTS:X. Unusual source layouts and decoder/output compatibility can vary. When the source is stereo, the existing signal is preserved. See [2.1.3 release details](https://github.com/The-Power-0/PowerPlay/releases/tag/powerplay-v2.1.3) for decoder and layout limits.
 
-## Home Assistant & automations
+## Home Assistant & automations {#home-assistant--automations}
 
 PowerPlay responds to Android VIEW intents using its own URI scheme. A controller can target the Fire Stick that should receive a normal Plex playback request.
 
-<details>
+<details markdown="1">
 <summary><strong>Deep links, example actions and limitations</strong></summary>
 
 | Action | Example |
@@ -202,7 +201,7 @@ Home Assistant can combine these actions with its existing ADB entities, dashboa
 
 PowerPlay targets **Fire OS 7/8** and uses **ExoPlayer / Media3**. PowerShuffle needs PowerPlay 1.4.0+ and PowerLink 0.3.0+; normal Plex playback does not require PowerLink.
 
-<details>
+<details markdown="1">
 <summary><strong>Supported hardware, app IDs and build checks</strong></summary>
 
 | Item | Support |
@@ -225,7 +224,7 @@ Published release workflows verify the APK identity, signature, architecture and
 
 PowerPlay began as a Plezy fork for remote-friendly Plex playback, then grew into an independent Fire TV client focused on predictable playback, smart shuffle and room-to-room continuity.
 
-<details>
+<details markdown="1">
 <summary><strong>Origin story and technical design</strong></summary>
 
 PowerPlay started with a simple goal: let Home Assistant start a Plex show's **continuous shuffle on a Fire Stick** without navigating the app by hand.
@@ -240,7 +239,7 @@ Today PowerPlay brings together three things: a focused Plex viewing experience,
 
 See [the latest release](https://github.com/The-Power-0/PowerPlay/releases/latest) for current downloads and changes, or expand the milestones below.
 
-<details>
+<details markdown="1">
 <summary><strong>Full PowerPlay version history</strong></summary>
 
 PowerPlay versions begin with the independent 1.0.0 rebrand. Pre-1.0 Plezy-based builds are documented in the [legacy archive](https://github.com/The-Power-0/PowerPlay/blob/main/docs/archive/README.md).
@@ -283,7 +282,7 @@ For full changes and older versions, see [all releases](https://github.com/The-P
 
 PowerPlay is an independent derivative of [Plezy by edde746](https://github.com/edde746/plezy), distributed under the [GNU GPL v3](https://github.com/The-Power-0/PowerPlay/blob/main/LICENSE). Original attribution and applicable third-party notices are retained; [the upstream README](https://github.com/The-Power-0/PowerPlay/blob/main/UPSTREAM-README.md) remains available for background.
 
-<details>
+<details markdown="1">
 <summary><strong>Release packaging, source archives and validation</strong></summary>
 
 Each recent release includes the signed APK, a **version-matched source archive**, bundled native-source inputs and a checksum manifest. Use those attachments, **not GitHub's automatic source ZIP**, to locate the source corresponding to a published APK. The signing key is not distributed. Release production uses a [candidate workflow](https://github.com/The-Power-0/PowerPlay/blob/main/.github/workflows/powerplay-release-candidate.yml), a separate [publish workflow](https://github.com/The-Power-0/PowerPlay/blob/main/.github/workflows/powerplay-publish.yml) and [release metadata](https://github.com/The-Power-0/PowerPlay/blob/main/.github/powerplay/release.json).
@@ -292,7 +291,7 @@ Each recent release includes the signed APK, a **version-matched source archive*
 
 The project does not claim that every transitive native-dependency licensing, source-supply or trademark question has been fully audited or cleared. Check applicable obligations before redistributing.
 
-<div align="center">
+<div class="doc-callout" markdown="1">
 
 <img src="https://raw.githubusercontent.com/The-Power-0/PowerPlay/main/docs/artwork/powerplay-icon.svg" width="120" alt="PowerPlay icon" />
 

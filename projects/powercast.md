@@ -31,7 +31,7 @@ PowerCast is the **Fire TV AirPlay receiver**. Your iPhone remains the music pla
 | Add PowerCast to a Home Assistant dashboard | [Home Assistant actions](#home-assistant--automations). |
 | Verify your Fire TV is supported | [Compatibility](#compatibility). |
 
-## Download
+## Download {#download}
 
 **[PowerCast GitHub Releases](https://github.com/The-Power-0/PowerCast/releases)** — download the official signed APK and SHA-256 checksum.
 
@@ -39,7 +39,7 @@ PowerCast is the **Fire TV AirPlay receiver**. Your iPhone remains the music pla
 
 [![Build and test](https://github.com/The-Power-0/PowerCast/actions/workflows/build.yml/badge.svg)](https://github.com/The-Power-0/PowerCast/actions/workflows/build.yml)
 
-<details>
+<details markdown="1">
 <summary><strong>APK formats, updates and release details</strong></summary>
 
 | Build | Purpose |
@@ -67,7 +67,7 @@ A matching package ID and signing certificate are required for an in-place updat
 | **Home Assistant ready** | Launch using an existing Android TV ADB integration. No dedicated Home Assistant service or updater is required. |
 | **Inherited video path** | Retains FirePlay's MediaCodec video and mirroring implementation; compatibility is sender- and device-dependent. |
 
-## Now Playing
+## Now Playing {#now-playing}
 
 **See the music, not just the source app.**
 
@@ -115,7 +115,7 @@ A single packed 2048-point stereo FFT at 44.1 kHz, 512-sample hop (~11.6 ms; abo
 
 **Settings → Audio → Party analysis** selects Adaptive PCM (new default) or the retained low-cost Legacy detector. Party targets the supported/requested cadence immediately (up to 60 FPS); other modes stay capped at 30. Audio faults still reduce visual workload immediately. The 30/24/15 FPS pressure protection and bounded 3 ms/four-hop analysis budget remain, with quicker Party recovery after clean audio checks. Adaptive PCM uses that 512-sample hop (~86 Hz), transfers each hop in bounded batches, and interpolates real playout-timestamped neighbors at display vsync. Future prefill bursts are retained rather than treated as stale. The worker discards stale analysis rather than delaying audio. Silence settles the renderer. Diagnostics show hosting profile, look, BPM, confidence, overruns, render cap and measured Party draw cadence (not HDMI scanout FPS). External HDMI/Govee latency and actual Fire TV sustained rendering require device testing.
 
-**Research and credits:** the local-frequency maximum concept is based on Sebastian Böck and Gerhard Widmer, *Maximum Filter Vibrato Suppression for Onset Detection*, DAFx-13 (2013), as described in [librosa's SuperFlux example](https://librosa.org/doc-playground/latest/auto_examples/plot_superflux.html). Combining spectral-flux and energy novelty follows the approach discussed in the [Essentia onset detection tutorial](https://essentia.upf.edu/tutorial_rhythm_onsetdetection.html). PowerCast's compact detector is original C++ rather than a port of these libraries. Prior [aubio-ledfx](https://github.com/The-Power-0/PowerCast/blob/main/third_party/aubio-ledfx/) and PFFFT source, revision and license notices are retained for historical attribution; the new analysis hot path does not call them.
+**Research and credits:** the local-frequency maximum concept is based on Sebastian Böck and Gerhard Widmer, *Maximum Filter Vibrato Suppression for Onset Detection*, DAFx-13 (2013), as described in [librosa's SuperFlux example](https://librosa.org/doc-playground/latest/auto_examples/plot_superflux.html). Combining spectral-flux and energy novelty follows the approach discussed in the [Essentia onset detection tutorial](https://essentia.upf.edu/tutorial_rhythm_onsetdetection.html). PowerCast's compact detector is original C++ rather than a port of these libraries. Prior [aubio-ledfx](https://github.com/The-Power-0/PowerCast/tree/main/third_party/aubio-ledfx) and PFFFT source, revision and license notices are retained for historical attribution; the new analysis hot path does not call them.
 
 The visualizer uses a nonblocking bounded native PCM tap after successful output writes. In 0.9.4, one packed 1024-point complex FFT replaces two independent channel FFTs while preserving stereo power, including opposite-phase signals. Atmosphere skips the 24 band conversions; Party and Spectrum use the complete spectrum; Vinyl needs only an activity signal and performs no FFT. Non-Party and legacy modes keep analysis on a bounded background worker (at most 30 Hz, Vinyl at most 20 Hz); Adaptive Party uses 11.6 ms hops and a 10 ms worker cadence. All modes keep analysis off the UI thread and render independently using Android Choreographer at the target display cadence. Vinyl follows the playback-first display cap; its compositor rotates just the cached record image. Spectrum analysis lowers with the renderer target, and only the latest due spectrum measurement is consumed. Legacy Party separately detects 10 ms PCM attacks in the accepted-output stream, queues timestamped events and uses the AAudio presentation estimate instead of Java poll time. The worker releases upcoming events to the display clock independently of FFT polling. Use Settings → Audio → Timing adjustment to trim in 25 ms steps near zero (negative = earlier, positive = later). External HDMI, display, Govee and receiver latency is not included in the AAudio estimate. Static modes and hidden/video screens disable analysis and frame callbacks; reactive modes settle, stop invalidating the screen, and reduce sampling to 5 Hz when no new audio arrives. Cached gradient shaders and bounded vinyl textures avoid per-frame bitmap allocations. Short output-write gaps no longer repeatedly stop the motor, and pre-write queue overflows no longer invalidate the accepted-output spectrum. Audio diagnostics expose current-session captured/delivered frame counts, measured analysis cadence, recent audio, RMS (zero for activity-only Vinyl), native Party beat count and render target. Actual Fire TV rendering throughput, GPU/thermal load, Govee response and perceived synchronization require physical testing.
 
@@ -163,7 +163,7 @@ Open **Settings** from the idle screen or Now Playing, or use Menu on your Fire 
 - Choose brightness (25/50/75/100%), saturation (0/70/100/130%), transitions and minimal interface. Preferences persist on each Fire TV.
 - Progress/duration appear only when the sender supplies valid RTP progress. The display estimates position from received audio timestamps and does not provide seeking controls. It may freeze pending a fresh sender report after a seek or pause.
 
-<details>
+<details markdown="1">
 <summary><strong>How the native receiver handles updates</strong></summary>
 
 AirPlay's DMAP metadata and cover-art callbacks are surfaced from the inherited C/C++ receiver into the Kotlin interface. The app parses bounded metadata, decodes cover art on a background worker and computes its dominant color with a quantized histogram. The UI uses automatically contrasting text for dark or light covers.
@@ -172,13 +172,13 @@ The receiver doesn't need to re-render a video background or periodically poll t
 
 </details>
 
-<div align="center">
+<div class="doc-callout" markdown="1">
 
 **YOUR IPHONE** → **AIRPLAY OVER YOUR LAN** → **POWERCAST ON YOUR FIRE TV**
 
 </div>
 
-## Multi-room discovery
+## Multi-room discovery {#multi-room-discovery}
 
 Install PowerCast independently on each Fire TV. Each installation advertises a receiver name with a unique suffix, such as `PowerCast-XXXX`. Open **Settings → Receiver settings → Receiver name** to choose a unique room name (e.g. PowerCast Living Room, PowerCast Bedroom or PowerCast Game Room). Saving or resetting the name restarts the receiver; the installation ID and pairing key are preserved.
 
@@ -196,7 +196,7 @@ During audio playback, use the media buttons on a supported remote or **Settings
 
 PowerCast and FirePlay use the same receiver port (7000). They can have separate app IDs on the same Fire TV, but their receiver services must not run at the same time.
 
-## Compatibility
+## Compatibility {#compatibility}
 
 PowerCast targets **Fire OS 7 and Fire OS 8**, with Android 9 / API 28 as its minimum supported SDK.
 
@@ -208,14 +208,14 @@ PowerCast targets **Fire OS 7 and Fire OS 8**, with Android 9 / API 28 as its mi
 
 FirePlay's existing receiver has been tested upstream on Fire OS 7, but PowerCast requires independent hardware testing. The native libraries, application ID, SDK floor and APK signature are checked by CI. That does not establish that every sender or playback format is supported. FairPlay DRM-protected video is not supported.
 
-## Installation
+## Installation {#installation}
 
 1. Put your iPhone and Fire TV on the same network, with local multicast/mDNS traffic permitted.
 2. Stop FirePlay or another receiver already using port 7000.
 3. Enable ADB debugging on the Fire TV, then sideload a compatible PowerCast APK.
 4. Open PowerCast once, note its receiver name and select that receiver from the AirPlay picker on the iPhone.
 
-<details>
+<details markdown="1">
 <summary><strong>ADB installation and app launch</strong></summary>
 
 APK filenames below are examples; use the name of the signed release or development APK you actually downloaded.
@@ -230,7 +230,7 @@ If Fire OS restricts launching a background activity automatically, open PowerCa
 
 </details>
 
-## Home Assistant & automations
+## Home Assistant & automations {#home-assistant--automations}
 
 PowerCast works with the **existing Android TV ADB integration**. Use a dashboard button or automation to launch it when you want a music display.
 
@@ -254,7 +254,7 @@ PowerCast receives music independently of Home Assistant. No new custom integrat
 
 The application retains FirePlay's native C/C++ receiver and Kotlin Android architecture.
 
-<details>
+<details markdown="1">
 <summary><strong>Build from source, tests and signing</strong></summary>
 
 Requirements: JDK 17, Gradle 8.7, Android SDK 34, NDK 27.3.13750724 and CMake 3.22.1.

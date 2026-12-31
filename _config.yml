@@ -10,3 +10,4 @@ exclude:
   - README.md
   - CONTRIBUTING.md
   - LICENSE
+  - scripts

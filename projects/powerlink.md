@@ -44,13 +44,13 @@ PowerLink sits between **PowerPlay**, **Home Assistant** and your Plex library. 
 | **1080p / 4K awareness** | Choose a verified matching copy for the destination's configured maximum resolution. |
 | **Home Assistant UI** | Register and edit devices, generate pairing codes, see tracked PowerShuffle shows and change settings without editing YAML. |
 
-<div align="center">
+<div class="doc-callout" markdown="1">
 
 **POWERPLAY ON YOUR FIRE TV** ↔ **POWERLINK IN HOME ASSISTANT** ↔ **YOUR PLEX LIBRARY**
 
 </div>
 
-<details>
+<details markdown="1">
 <summary><strong>Current release and compatibility details</strong></summary>
 
 ### Release compatibility
@@ -114,7 +114,7 @@ is streamed into a temporary file, deleted after analysis, and never sent to a
 cloud service. Proposals are room/mode/pairing-scoped, expire after 30 minutes,
 and do not modify saved player settings without explicit Save on the TV.
 
-## Installation
+## Installation {#installation}
 
 **Official catalog approval pending:** PowerLink is available to install now as a custom repository, but is **not yet listed in the shared Marketplace / HACS catalog**. Our submission, [hacs/default PR #13735](https://github.com/hacs/default/pull/13735), is open and awaiting maintainer approval. Once merged, PowerLink will be discoverable by name in the Marketplace catalog; there is no separate Marketplace submission.
 
@@ -143,7 +143,7 @@ and do not modify saved player settings without explicit Save on the TV.
 For a manual installation, copy `custom_components/powerlink` into `/config/custom_components/powerlink` and restart Home Assistant. PowerLink doesn't require an additional database, MQTT broker, or ADB server.
 <!-- ha-marketplace:exclude-end -->
 
-<details>
+<details markdown="1">
 <summary><strong>Connectivity, networking and manual installation notes</strong></summary>
 
 ### Configure connectivity
@@ -154,13 +154,13 @@ A reachable URL is required for the PowerPlay app to contact Home Assistant. Pow
 
 </details>
 
-## PowerShuffle
+## PowerShuffle {#powershuffle}
 
 **Watch a show in a new order without immediately repeating episodes you've already completed in PowerShuffle.**
 
 PowerShuffle is an opt-in action on a Plex show's detail page in PowerPlay. Each Plex profile gets its own rotation, separate from Plex watched/unwatched flags and PowerPlay's existing standard Shuffle feature.
 
-<details>
+<details markdown="1">
 <summary><strong>Skip choices, rotation rules and Home Assistant management</strong></summary>
 
 ### Exactly two skip options
@@ -205,7 +205,7 @@ The `powerlink.powershuffle_manage` action is also available for advanced admini
 
 </details>
 
-## Registering your Fire TVs
+## Registering your Fire TVs {#registering-your-fire-tvs}
 
 Open **Settings → Devices & Services → PowerLink → Configure**.
 
@@ -217,7 +217,7 @@ Open **Settings → Devices & Services → PowerLink → Configure**.
 
 **Important:** PowerLink discovers devices **already integrated with Home Assistant**. For a new Fire Stick, configure it in Home Assistant's Android TV / ADB integration first. PowerLink delegates commands to that existing integration and does not open a second ADB session.
 
-<details>
+<details markdown="1">
 <summary><strong>Resolution policies and power-on routines</strong></summary>
 
 ### Example resolution policies
@@ -244,11 +244,11 @@ Scripts are called directly and awaited; failed required wake steps prevent the 
 
 </details>
 
-## Pair PowerPlay with Home Assistant
+## Pair PowerPlay with Home Assistant {#pair-powerplay-with-home-assistant}
 
 Each Fire Stick has its own scoped pairing credentials. Pairing is configured in the Home Assistant integration and in **PowerPlay → Settings → PowerLink**.
 
-<details>
+<details markdown="1">
 <summary><strong>Step-by-step pairing and credential behavior</strong></summary>
 
 Pair each Fire Stick independently so it can request destinations and handoffs directly from its player controls.
@@ -262,7 +262,7 @@ Each device receives its own scoped credential stored using Android Keystore enc
 
 </details>
 
-## PowerLink handoffs
+## PowerLink handoffs {#powerlink-handoffs}
 
 ### Transfer from the player
 
@@ -274,7 +274,7 @@ PowerLink maintains the original episode order, shuffle state and playback offse
 
 Starting the *same active show's PowerShuffle* on another paired Fire Stick can also initiate a handoff automatically.
 
-<details>
+<details markdown="1">
 <summary><strong>Home Assistant transfers, YAML examples and direct PowerShuffle launch</strong></summary>
 
 ### Transfer from Home Assistant
@@ -333,13 +333,13 @@ Existing per-show sensors and the read-only
 
 </details>
 
-## Dashboards & integrations
+## Dashboards & integrations {#dashboards--integrations}
 
 PowerLink exposes a Home Assistant WebSocket API for tracked shows, per-room session state and on-demand artwork or episode history. The browser reads Home Assistant; no new polling work is added to the Fire Sticks.
 
 <a id="powerlink-040-dashboard-backend"></a>
 
-<details>
+<details markdown="1">
 <summary><strong>Dashboard backend, WebSocket examples, status semantics and performance</strong></summary>
 
 This release is **Home Assistant only**. **PowerPlay 1.4.0 requires no rebuild**.
@@ -420,11 +420,11 @@ library, return Plex tokens, or load poster data on Fire TV.
 
 </details>
 
-## Home Assistant actions
+## Home Assistant actions {#home-assistant-actions}
 
 Common device, queue and PowerShuffle operations are available as Home Assistant actions; the integration UI handles ordinary setup.
 
-<details>
+<details markdown="1">
 <summary><strong>Full Home Assistant action reference</strong></summary>
 
 | Action | Purpose |
@@ -446,7 +446,7 @@ Normal device and PowerShuffle setup is available through the UI. The actions ab
 
 PowerLink uses Home Assistant's existing device integrations, scoped pairing and validated Plex media identity. It does **not** scan the LAN, create a tunnel or run another ADB connection.
 
-<details>
+<details markdown="1">
 <summary><strong>Performance and security safeguards</strong></summary>
 
 - **No LAN scan, extra ADB connection or background Fire TV polling.** The existing Home Assistant integrations handle device communication.
@@ -464,7 +464,7 @@ PowerLink is a controller, **not a Plex server, a remote-access tunnel, or an AD
 
 Use [the latest stable release](https://github.com/The-Power-0/PowerLink/releases/latest) for installation. Expand the history for older milestones and local test commands.
 
-<details>
+<details markdown="1">
 <summary><strong>Full release history and developer validation</strong></summary>
 
 | Version | Milestone |
@@ -494,7 +494,7 @@ GitHub Actions validates changes before release. Automated tests cannot prove th
 
 PowerLink is distributed under the [GNU General Public License v3](https://github.com/The-Power-0/PowerLink/blob/main/LICENSE). PowerPlay is a separate project with independent releases, attribution and source archives.
 
-<div align="center">
+<div class="doc-callout" markdown="1">
 
 **PowerLink + PowerPlay**
 
