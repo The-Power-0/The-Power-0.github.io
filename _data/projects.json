@@ -300,12 +300,12 @@
       "Persistent party session with minimized startup",
       "Category/search filtered game profiles and AppData layout discovery",
       "Native controller slot controls and optional game count preferences",
-      "Open Room preference and join QR capture"
+      "Live room security toggle, startup preference and background-only join QR import"
     ],
-    "setup": "Install the .pext through Playnite 10 and restart. A separately installed, licensed QR Controller is required. Turn on the party session, choose a room preference and link layouts per game. Live QR Controller interoperability still requires validation.",
+    "setup": "Install the .pext through Playnite 10 and restart. A separately installed, licensed QR Controller is required. Turn on the party session, select room security, choose a startup preference and link layouts per game. Live room-switch interoperability still requires validation.",
     "credit": "Independent of Playnite, QR Controller and Aniki ReMake; does not distribute their software or assets.",
     "slug": "8pm-partynite",
-    "release": "v0.2.0",
+    "release": "v0.2.1",
     "releaseUrl": "https://github.com/The-Power-0/8PM-PartyNite/releases",
     "url": "/projects/8pm-partynite/",
     "logoUrl": "/assets/8pm.svg",

@@ -6,7 +6,7 @@ project: "8PM-PartyNite"
 permalink: /projects/8pm-partynite/
 ---
 {% raw %}
-**Release:** [v0.2.0](https://github.com/The-Power-0/8PM-PartyNite/releases/tag/v0.2.0), formerly PowerPad. The Windows build and automated session tests validate the package; actual QR Controller and Aniki UI integration require local testing.
+**Release:** [v0.2.1](https://github.com/The-Power-0/8PM-PartyNite/releases/tag/v0.2.1), formerly PowerPad. The Windows build and automated session tests validate the package; actual QR Controller and Aniki UI integration require local testing.
 
 ## Quick links
 
@@ -28,7 +28,7 @@ Download the .pext from Releases, open with Playnite 10, install and restart. Ex
 
 ## Room mode and controller count
 
-Choose **Keep current**, **Open Room** or **Room Security** for the next native startup. Open Room permits devices with the join link to join without individual approval; only choose it on a trusted network. PartyNite only changes the recognized existing SecureLobbyEnabled boolean while QR Controller is stopped. It never edits a running room or restarts it automatically. The saved configuration is shown in the session panel; if QR Controller resets the value, choose the native setting manually.
+Choose **Keep current**, **Open Room** or **Room Security** for the next native startup. Open Room permits devices with the join link to join without individual approval; only choose it on a trusted network. PartyNite applies the startup preference to the recognized saved setting while QR Controller is stopped and attempts to reapply it using the native switch once the controller window is initialized. While a session is running, use **Secure lobby** (checked = secure, unchecked = Open Room) to request a live change without restarting QR Controller. PartyNite checks the saved state before reporting success. If the native switch cannot be identified uniquely or the change cannot be confirmed, it reports that limitation instead of clicking blindly. Import the join QR again after a room change.
 
 Use +/- Controller to request an increase or decrease using the application's native controls (1–32 slots). The requested native count is checked before reporting success. Controller adjustment is disabled while a tracked game is active. Refresh status reads the saved count, which can lag briefly. The real game may support fewer controllers; test the selected emulation/controller mode separately.
 
@@ -46,7 +46,7 @@ Optional per-game controller counts are applied before the first tracked game st
 
 ## Show a join QR code
 
-Try background import first. If the QR Controller WebView cannot be captured in the background, use **Show & scan QR** to explicitly bring its window forward and decode its real join code; it restores the previous application and re-minimizes QR Controller if configured. **Open QR Controller** opens the actual app; paste its current join URL if capture fails. Join URLs are processed in memory and never stored or logged. Do not reuse an old session link.
+Select **Import QR code** to capture the actual join code in the background without switching away from Playnite. If import fails, ensure QR Controller is running on its join screen and retry. Join URLs are processed in memory and never stored or logged. Do not reuse an old session link.
 
 ## Session rules
 
@@ -67,7 +67,7 @@ See [theme integration](https://github.com/The-Power-0/8PM-PartyNite/blob/main/d
 
 ## Development and troubleshooting
 
-Windows CI runs the pure session and layout discovery tests and builds against the public Playnite SDK. Run `dotnet run --project tests/PowerPad.Tests.csproj -c Release` and `dotnet build src/PowerPad.csproj -c Release`. Settings & diagnostics provides process/window and accessibility information. If native actions fail, ensure QR Controller displays its main screen and use the explicit native-window/manual fallbacks. Test actual inputs before a party.
+Windows CI runs the pure session and layout discovery tests and builds against the public Playnite SDK. Run `dotnet run --project tests/PowerPad.Tests.csproj -c Release` and `dotnet build src/PowerPad.csproj -c Release`. Settings & diagnostics provides process/window and accessibility information. If native actions fail, ensure QR Controller displays its main screen and check the native app directly and export the diagnostics if needed. Test actual inputs before a party.
 
 Independent of Playnite, QR Controller and Aniki ReMake; no third-party software or assets are distributed.
 {% endraw %}
