@@ -1,0 +1,8 @@
+---
+layout: default
+title: Documentation
+description: Guides for The Power and 8PM.
+---
+<section class="hero"><p class="eyebrow">THE POWER · DOCUMENTATION</p><h1>Make technology<br>feel like home.</h1><p class="hero-copy">Setup, compatibility, and technical reference for The Power and 8PM software. Find a project or explore how they work together.</p><a class="primary" href="/integrations/">Explore integrations</a><a class="secondary" href="https://github.com/The-Power-0">GitHub projects</a></section>
+{% for group in site.data.groups %}<section class="catalog-section" id="{{ group.id }}"><h2>{{ group.name }}</h2><div class="catalog">{% for p in site.data.projects %}{% if p.group == group.id %}<article class="product-card" data-search="{{ p.name | downcase }} {{ p.description | downcase }} {{ p.platform | downcase }}"><a href="{{ p.url }}" class="product-link">{% if p.logoUrl != "" %}<div class="logo-well"><img src="{{ p.logoUrl }}" alt="{{ p.name }}"></div>{% else %}<div class="logo-well text-mark" style="color:#{{ p.color }}">{{ p.name }}</div>{% endif %}<div class="card-body"><div class="meta">{{ p.platform }} <span>· {{ p.channel }}</span></div><h3>{{ p.name }}</h3><p>{{ p.description }}</p><span class="read-guide">Open documentation &rarr;</span></div></a></article>{% endif %}{% endfor %}</div></section>{% endfor %}
+<p class="no-results" hidden>No matching projects.</p>

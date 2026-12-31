@@ -1,0 +1,12 @@
+title: The Power Documentation
+description: Product setup, interoperability, and technical reference for The Power and 8PM.
+url: https://the-power-0.github.io
+baseurl: ""
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - LICENSE

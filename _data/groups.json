@@ -1,0 +1,18 @@
+[
+  {
+    "id": "entertainment",
+    "name": "Entertainment"
+  },
+  {
+    "id": "home",
+    "name": "Connected home"
+  },
+  {
+    "id": "gaming",
+    "name": "Gaming & performance"
+  },
+  {
+    "id": "8pm",
+    "name": "8PM · Local multiplayer"
+  }
+]

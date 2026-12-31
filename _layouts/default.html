@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">ϟ</span><span>THE POWER<small>DOCUMENTATION</small></span></a>
+<div class="top-actions"><a href="{{ '/integrations/' | relative_url }}">Integrations</a><a href="https://github.com/The-Power-0">GitHub</a><button id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☼</button><button id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button></div></header>
+<div class="shell">
+<aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><label class="search-label" for="search">Find a project</label><input id="search" type="search" placeholder="Search projects…" autocomplete="off"><nav>
+<a class="nav-home{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Overview</a><a class="nav-home{% if page.url == '/integrations/' %} active{% endif %}" href="{{ '/integrations/' | relative_url }}">Integration guides</a>
+{% for group in site.data.groups %}<div class="nav-group" data-group="{{ group.id }}"><p>{{ group.name }}</p>{% for p in site.data.projects %}{% if p.group == group.id %}<a class="nav-project{% if page.project == p.repo %} active{% endif %}" data-search="{{ p.name | downcase }} {{ p.description | downcase }} {{ p.platform | downcase }}" href="{{ p.url | relative_url }}">{{ p.name }}</a>{% endif %}{% endfor %}</div>{% endfor %}
+</nav><div class="sidebar-foot"><a href="https://github.com/The-Power-0/The-Power-0.github.io">Documentation source</a></div></aside>
+<main id="main" {% if page.project %}class="project-main"{% endif %}>
+{% if page.project %}{% assign project = site.data.projects | where: "repo", page.project | first %}
+<div class="breadcrumb"><a href="/">Documentation</a><span> / </span><a href="/#{{ project.group }}">{{ project.groupName }}</a><span> / </span>{{ project.name }}</div>
+<section class="project-header" style="--accent:#{{ project.color }}"><div class="product-details">{% if project.logoUrl != "" %}<div class="project-logo"><img src="{{ project.logoUrl }}" alt="{{ project.name }}"></div>{% endif %}<div class="meta">{{ project.platform }} · {{ project.channel }}</div><h1>{{ page.title }}</h1><p>{{ project.description }}</p><div class="project-actions"><a class="primary" href="{{ project.releaseUrl }}">Release information</a><a class="secondary" href="https://github.com/The-Power-0/{{ project.repo }}">Repository</a></div></div></section>
+<div class="doc-grid"><article class="prose" id="guide">{{ content }}</article><aside class="toc" aria-label="On this page"><h2>On this page</h2><nav id="toc"></nav></aside></div>
+{% elsif page.url == '/' %}{{ content }}{% else %}<div class="breadcrumb"><a href="/">Documentation</a><span> / </span>{{ page.title }}</div><h1>{{ page.title }}</h1><p class="page-description">{{ page.description }}</p><div class="doc-grid"><article class="prose" id="guide">{{ content }}</article><aside class="toc" aria-label="On this page"><h2>On this page</h2><nav id="toc"></nav></aside></div>{% endif %}
+<footer><span>THE POWER · 8PM</span><a href="https://github.com/The-Power-0/The-Power-0/blob/main/LICENSING.md">Licensing & attribution</a><a href="https://github.com/The-Power-0/The-Power-0.github.io/issues">Documentation feedback</a></footer>
+</main></div>
+<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+</body></html>
