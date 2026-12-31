@@ -6,7 +6,7 @@ project: "PowerCast"
 permalink: /projects/powercast/
 ---
 {% raw %}
-**Release checked:** [v0.14.0](https://github.com/The-Power-0/PowerCast/releases/tag/v0.14.0). Install the signed APK, open PowerCast and choose your room in the sender's AirPlay picker. Physical display cadence and external HDMI lighting timing remain device-dependent.
+**Release checked:** [v0.14.1](https://github.com/The-Power-0/PowerCast/releases/tag/v0.14.1). Install the signed APK, open PowerCast and choose your room in the sender's AirPlay picker. Physical display cadence and external HDMI lighting timing remain device-dependent.
 
 Independent GPL-3.0-licensed fork of [FirePlay](https://github.com/jimnoneill/FirePlay); not affiliated with Apple or Amazon.
 
@@ -35,7 +35,7 @@ PowerCast is the **Fire TV AirPlay receiver**. Your iPhone remains the music pla
 
 **[PowerCast GitHub Releases](https://github.com/The-Power-0/PowerCast/releases)** — download the official signed APK and SHA-256 checksum.
 
-**Current release:** `0.14.0` (versionCode 1400), featuring the three-profile audio engine, all-channel stereo-style Party matrix, independent Bass Boost and the responsive Party Engine. The resilient playback buffer, package identity and existing signing key are preserved. Physical Fire TV validation is pending. A successful [Build and test workflow](https://github.com/The-Power-0/PowerCast/actions/workflows/build.yml) provides a universal ARMv7/ARM64 debug APK for testing; sign in to GitHub and open the **PowerCast-debug** artifact on a successful run.
+**Current release:** `0.14.1` (versionCode 1401), featuring the three-profile audio engine, all-channel stereo-style Party matrix, independent Flat/Boost/Reduction bass modes and the responsive Party Engine. The resilient playback buffer, package identity and existing signing key are preserved. Physical Fire TV validation is pending. A successful [Build and test workflow](https://github.com/The-Power-0/PowerCast/actions/workflows/build.yml) provides a universal ARMv7/ARM64 debug APK for testing; sign in to GitHub and open the **PowerCast-debug** artifact on a successful run.
 
 [![Build and test](https://github.com/The-Power-0/PowerCast/actions/workflows/build.yml/badge.svg)](https://github.com/The-Power-0/PowerCast/actions/workflows/build.yml)
 
@@ -44,7 +44,7 @@ PowerCast is the **Fire TV AirPlay receiver**. Your iPhone remains the music pla
 
 | Build | Purpose |
 | --- | --- |
-| **Official release** | `PowerCast-v0.14.0.apk` from GitHub Releases. A release includes checksum verification and a persistent signing key. |
+| **Official release** | `PowerCast-v0.14.1.apk` from GitHub Releases. A release includes checksum verification and a persistent signing key. |
 | **Development artifact** | `app-debug.apk` inside the workflow's PowerCast-debug download. Intended for testing, not a stable update channel. |
 
 Both APK variants target Android 9 (API 28) and include `armeabi-v7a` and `arm64-v8a` native libraries. No APK bundle or split installer is needed.
@@ -61,7 +61,7 @@ A matching package ID and signing certificate are required for an in-place updat
 | **Now Playing** | Display the current song title, artist, album and cover art supplied by the sender. |
 | **Adaptive artwork color** | Choose an album gradient, soft artwork or solid color background with configurable brightness and saturation (0.9.1). |
 | **Visualizer** | Six modes, optimized packed stereo FFT, output-delay compensation, album-palette glows, spinning vinyl and configurable reactivity/frame rate. |
-| **Matrix music profiles** | Stereo, Pro Logic Surround, and Pro Logic Party with independent bass boost, adjustable rear cues and shared peak protection. |
+| **Matrix music profiles** | Stereo, Pro Logic Surround, and Pro Logic Party with independent bass EQ, adjustable rear cues and shared peak protection. |
 | **Multi-room discovery** | Custom room names, stable per-install identities and automatic LAN rediscovery when Wi-Fi/Ethernet changes. |
 | **TV-first design** | Landscape layout, large readable track information, custom launcher tile and a branded fallback when artwork is unavailable. |
 | **Resource-conscious processing** | Bounded artwork payloads, downsampled decoding on a background worker, stale-result rejection and no continuous metadata polling. |
@@ -120,17 +120,17 @@ A single packed 2048-point stereo FFT at 44.1 kHz, 512-sample hop (~11.6 ms; abo
 
 The visualizer uses a nonblocking bounded native PCM tap after successful output writes. In 0.9.4, one packed 1024-point complex FFT replaces two independent channel FFTs while preserving stereo power, including opposite-phase signals. Atmosphere skips the 24 band conversions; Party and Spectrum use the complete spectrum; Vinyl needs only an activity signal and performs no FFT. Non-Party and legacy modes keep analysis on a bounded background worker (at most 30 Hz, Vinyl at most 20 Hz); Adaptive Party uses 11.6 ms hops and a 10 ms worker cadence. All modes keep analysis off the UI thread and render independently using Android Choreographer at the target display cadence. Vinyl follows the playback-first display cap; its compositor rotates just the cached record image. Spectrum analysis lowers with the renderer target, and only the latest due spectrum measurement is consumed. Legacy Party separately detects 10 ms PCM attacks in the accepted-output stream, queues timestamped events and uses the AAudio presentation estimate instead of Java poll time. The worker releases upcoming events to the display clock independently of FFT polling. Use Settings → Audio → Timing adjustment to trim in 25 ms steps near zero (negative = earlier, positive = later). External HDMI, display, Govee and receiver latency is not included in the AAudio estimate. Static modes and hidden/video screens disable analysis and frame callbacks; reactive modes settle, stop invalidating the screen, and reduce sampling to 5 Hz when no new audio arrives. Cached gradient shaders and bounded vinyl textures avoid per-frame bitmap allocations. Short output-write gaps no longer repeatedly stop the motor, and pre-write queue overflows no longer invalidate the accepted-output spectrum. Audio diagnostics expose current-session captured/delivered frame counts, measured analysis cadence, recent audio, RMS (zero for activity-only Vinyl), native Party beat count and render target. Actual Fire TV rendering throughput, GPU/thermal load, Govee response and perceived synchronization require physical testing.
 
-### Audio profiles and Bass Boost (0.14.0)
+### Audio profiles and bass modes (0.14.1)
 
 Open **Settings → Audio → Audio profile** on the Fire TV. For the Pioneer VSX-D307 or a similar matrix receiver, use stereo PCM through the TV/DAC and select the receiver's standard Pro Logic mode. Disable additional virtual surround or stereo widening upstream. These are music-only processing profiles, independent of the Party visualizer.
 
 | Profile | Intended sound |
 | --- | --- |
-| Stereo (default) | Original decoded stereo; bit-exact with Bass Boost off. |
-| Pro Logic Surround | The established balance- and transient-aware spatial processor enhances existing stereo ambience while retaining the original mono sum (Bass Boost off). |
+| Stereo (default) | Original decoded stereo; bit-exact with Bass mode set to Flat. |
+| Pro Logic Surround | The established balance- and transient-aware spatial processor enhances existing stereo ambience while retaining the original mono sum (Bass mode Flat). |
 | Pro Logic Party | Full-mix center contribution plus a strong phase-encoded mono rear cue, including mono music, aimed at filling the room with music rather than cinematic separation. |
 
-**Surround intensity:** 50%, 100% (default), 150%. **Bass Boost:** independent On/Off toggle, default Off, providing a low shelf of up to +4 dB. Changes ramp live and persist per receiver. Existing stereo preferences remain stereo; the old enhancement profiles migrate to Surround. Start in Party at 100%, then adjust for your room and receiver. Switch to Stereo with Bass Boost off for already matrixed sources.
+**Surround intensity:** 50%, 100% (default), 150%. **Bass mode:** independent Flat (default), Bass Boost (+4 dB low shelf), or Bass Reduction (-6 dB low shelf, ~175 Hz) in any playback profile. Reduction cuts bass before Party matrix encoding and linked peak protection to help reduce high-volume receiver load, without materially changing mids or highs. Upgrades preserve the old Bass Boost preference as Boost or Flat. DSP cannot guarantee prevention of analog amplifier or speaker clipping; reduce receiver volume if distortion persists. Changes ramp live and persist per receiver. Existing stereo preferences remain stereo; the old enhancement profiles migrate to Surround. Start in Party at 100%, then adjust for your room and receiver. Switch to Stereo with Bass mode Flat for already matrixed sources.
 
 The Party matrix retains stereo direct contributions, adds a combined center mix to both encoded channels, and adds a band-limited quadrature rear cue to one channel while subtracting it from the other. A fixed 127-frame (~2.9 ms) alignment delay in Party aligns the front channels with the antisymmetric Hilbert filter. The linked sample-peak limiter uses identical gain on both channels and a -0.5 dBFS wet ceiling; no lookahead buffer or new codec is used. The writer remains allocation-free and applies DSP once per PCM block before partial writes. Mirroring bypasses the DSP immediately, and flush/reopen clears its state.
 
