@@ -260,32 +260,6 @@
     "groupName": "Gaming & performance"
   },
   {
-    "repo": "PowerPad",
-    "name": "PowerPad",
-    "group": "gaming",
-    "platform": "Windows / Playnite 10",
-    "channel": "Preview",
-    "tagline": "One party. One controller session.",
-    "description": "Session-wide QR Controller integration and linked game profiles for Playnite.",
-    "logo": "",
-    "color": "DC1734",
-    "license": "See repository",
-    "features": [
-      "Explicit session toggle independent of individual games",
-      "Game-to-controller-profile association",
-      "Native join-QR capture and diagnostics",
-      "Optional Aniki ReMake theme integration"
-    ],
-    "setup": "Install the .pext through Playnite 10 and restart. A separately installed, licensed QR Controller is required. Enable the session only when you want phone controllers; local interoperability still needs validation.",
-    "credit": "Independent of Playnite, QR Controller and Aniki ReMake; does not distribute their software or assets.",
-    "slug": "powerpad",
-    "release": "v0.1.1",
-    "releaseUrl": "https://github.com/The-Power-0/PowerPad/releases",
-    "url": "/projects/powerpad/",
-    "logoUrl": "",
-    "groupName": "Gaming & performance"
-  },
-  {
     "repo": "OdysseyLocalCoop",
     "name": "OdysseyTogether",
     "group": "gaming",
@@ -310,6 +284,32 @@
     "url": "/projects/odysseylocalcoop/",
     "logoUrl": "",
     "groupName": "Gaming & performance"
+  },
+  {
+    "repo": "8PM-PartyNite",
+    "name": "8PM PartyNite Extension",
+    "group": "8pm",
+    "platform": "Windows / Playnite 10",
+    "channel": "Preview",
+    "tagline": "One party. One controller session.",
+    "description": "Background QR Controller party sessions, game-specific layouts and controller controls for Playnite.",
+    "logo": "8pm",
+    "color": "F13E51",
+    "license": "See repository",
+    "features": [
+      "Persistent party session with minimized startup",
+      "Category/search filtered game profiles and AppData layout discovery",
+      "Native controller slot controls and optional game count preferences",
+      "Open Room preference and join QR capture"
+    ],
+    "setup": "Install the .pext through Playnite 10 and restart. A separately installed, licensed QR Controller is required. Turn on the party session, choose a room preference and link layouts per game. Live QR Controller interoperability still requires validation.",
+    "credit": "Independent of Playnite, QR Controller and Aniki ReMake; does not distribute their software or assets.",
+    "slug": "8pm-partynite",
+    "release": "v0.2.0",
+    "releaseUrl": "https://github.com/The-Power-0/8PM-PartyNite/releases",
+    "url": "/projects/8pm-partynite/",
+    "logoUrl": "/assets/8pm.svg",
+    "groupName": "8PM · Local multiplayer"
   },
   {
     "repo": "8PM-Mario-Party-7",

@@ -33,9 +33,9 @@ permalink: /integrations/
 
 ## 8PM: local multiplayer and phone controllers
 
-**PowerPad** integrates an independently installed QR Controller with Playnite at session level. It does not give a game additional player support. Choose a game that actually supports the planned controller count, and verify all distinct virtual controllers before your event. **8PM Party Golf** and **8PM SMBR2** share a Ryubing Joy-Con Left mapping; Mario Party 7 uses its own Windows bridge and bundled QR layout. Mario Kart Wii uses the portable WiiCompiled setup. Mario Strikers 0.9.2 is a full game-free Windows installer beta; own-game compilation and controller acceptance remain unverified. No original game data is distributed by these projects.
+**8PM PartyNite Extension** (formerly PowerPad) integrates an independently installed QR Controller with Playnite at session level, with minimized startup, per-game layout associations, native controller slot controls and an optional Open Room startup preference. It does not give a game additional player support. Choose a game that actually supports the planned controller count, and verify all distinct virtual controllers before your event. **8PM Party Golf** and **8PM SMBR2** share a Ryubing Joy-Con Left mapping; Mario Party 7 uses its own Windows bridge and bundled QR layout. Mario Kart Wii uses the portable WiiCompiled setup. Mario Strikers 0.9.2 is a full game-free Windows installer beta; own-game compilation and controller acceptance remain unverified. No original game data is distributed by these projects.
 
-<div class="callout"><strong>Learn more:</strong> <a href="/projects/powerpad/">PowerPad</a> · <a href="/projects/8pm-mario-party-7/">Mario Party 7</a> · <a href="/projects/8pm-mario-kart-wii/">Mario Kart Wii</a> · <a href="/projects/8pm-mario-strikers/">Mario Strikers</a> · <a href="/projects/8pm-smbr2/">SMBR2</a> · <a href="/projects/8pm-party-golf/">Party Golf</a></div>
+<div class="callout"><strong>Learn more:</strong> <a href="/projects/8pm-partynite/">8PM PartyNite</a> · <a href="/projects/8pm-mario-party-7/">Mario Party 7</a> · <a href="/projects/8pm-mario-kart-wii/">Mario Kart Wii</a> · <a href="/projects/8pm-mario-strikers/">Mario Strikers</a> · <a href="/projects/8pm-smbr2/">SMBR2</a> · <a href="/projects/8pm-party-golf/">Party Golf</a></div>
 
 ## Security, files and compatibility
 

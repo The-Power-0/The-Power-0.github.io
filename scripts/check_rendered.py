@@ -43,9 +43,9 @@ pages={}
 for path in root.rglob('*.html'):
     page=Page(); page.feed(path.read_text(encoding='utf-8')); pages[path.resolve()]=page
 errors=[]
-products=[p for p in pages if p.relative_to(root).parts[:1]==('projects',) and p.name=='index.html']
+products=[p for p in pages if p.relative_to(root).parts[:1]==('projects',) and p.name=='index.html' and p.relative_to(root).as_posix() != 'projects/powerpad/index.html']
 if len(products)!=EXPECTED: errors.append(f"Expected {EXPECTED} product pages; found {len(products)}")
-for required in ('index.html','integrations/index.html'):
+for required in ('index.html','integrations/index.html','projects/powerpad/index.html','projects/8pm-partynite/index.html'):
     if (root/required).resolve() not in pages: errors.append(f"Missing {required}")
 for path,page in pages.items():
     short=path.relative_to(root)
