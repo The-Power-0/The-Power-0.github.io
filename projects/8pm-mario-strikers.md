@@ -1,12 +1,12 @@
 ---
 layout: default
 title: "8PM Mario Strikers"
-description: "Windows portability-focused fork of strikers-recomp; source and developer tools only until a verified player bundle is available."
+description: "Windows portability-focused fork of strikers-recomp with a full game-free installer beta."
 project: "8PM-Mario-Strikers"
 permalink: /projects/8pm-mario-strikers/
 ---
 {% raw %}
-**Release checked:** [v0.9.1](https://github.com/The-Power-0/8PM-Mario-Strikers/releases/tag/v0.9.1). The published 0.9.1 ZIP contains Windows developer setup and launcher tools only; it is not a playable installation bundle. Do not expect a ready-to-play game. A full verified player package and your own supported files are required.
+**Release checked:** [v0.9.2](https://github.com/The-Power-0/8PM-Mario-Strikers/releases/tag/v0.9.2). Download the 0.9.2 Windows x64 ZIP, extract the entire folder, open StrikersSetup.exe and select your own supported ExeFS and updated RomFS for 1.3.2. Setup builds locally; open StrikersRecomp.exe afterward. Actual game compilation, gameplay and eight-controller acceptance remain unverified.
 
 Fork of [MTG9T4/strikers-recomp](https://github.com/MTG9T4/strikers-recomp), with upstream license and provenance retained. No game data, firmware or keys included.
 
@@ -51,7 +51,7 @@ C ahead of time, and a host runtime replaces the console's system services, NVN 
 
 ## Upstream visual reference
 
-See the [upstream project](https://github.com/MTG9T4/strikers-recomp) for its original screenshots. They do not establish that the 8PM developer preview is playable.
+See the [upstream project](https://github.com/MTG9T4/strikers-recomp) for its original screenshots. They do not establish gameplay validation of the downstream 8PM beta.
 
 ## Bring your own game
 
@@ -75,11 +75,15 @@ appear here only to say which game this project works with.
 
 ## 8PM release status and player setup
 
-**0.9.1 is a Windows developer-tools prerelease, not a playable installation bundle.** It contains compiled native x64 setup and launcher tools and a checksum, but not the verified player host, game DLLs, game files, or complete pinned dependencies. See [8PM releases](https://github.com/The-Power-0/8PM-Mario-Strikers/releases) and [8PM portable installation](https://github.com/The-Power-0/8PM-Mario-Strikers/blob/main/docs/8PM-PORTABLE.md) for the intended workflow. The official player acceptance gates remain pending.
+**0.9.2 is the full portable Windows installer beta.** The ZIP contains compiled 8PM setup and launcher, the unchanged upstream 0.3.0 game-free host and runtime DLLs, pinned portable LLVM, embedded Python/wheel cache, build scripts, licenses and corresponding source including the fork overlay. It contains no original game files, generated game DLLs, keys or game artwork.
 
-A future full player release must contain the verified manifest, host and pinned dependency bundle. Users supply their own supported extracted game files. Setup performs the local build, after which the entire folder is intended to be movable. Do not use upstream release ZIPs as 8PM updates; the fork's isolated update channel and portable setup are distinct. Compatible Windows, graphics drivers and media components remain system prerequisites.
+1. Download the Windows x64 ZIP from [8PM Releases](https://github.com/The-Power-0/8PM-Mario-Strikers/releases/tag/v0.9.2), extract the entire folder into a writable local location, and open `StrikersSetup.exe`.
+2. Select the ExeFS and updated RomFS extracted from your own supported game copy (1.3.2). Setup builds the game locally.
+3. When setup completes, open `StrikersRecomp.exe`. Keep the entire installation folder together when moving it.
 
-See the inherited [upstream playing guide](https://github.com/The-Power-0/8PM-Mario-Strikers/blob/main/docs/PLAYING.md) for background, not confirmation that those instructions work with the current developer tools.
+Windows CI verified native compilation, game-free portability regression and deep-path lease tests, pinned upstream archive/file hashes, manifest/source correspondence, offline native dependency preflight and repeated preflight after relocation. **Actual game-file compilation, gameplay, controller and two-hour soak acceptance for the exact downstream package have not been run.** The upstream host is reused unchanged and existing eight-controller behavior is retained, not newly validated.
+
+Compatible Windows, Vulkan graphics drivers and Windows media components remain required. See the [8PM portable guide](https://github.com/The-Power-0/8PM-Mario-Strikers/blob/main/docs/8PM-PORTABLE.md) and [inherited playing guide](https://github.com/The-Power-0/8PM-Mario-Strikers/blob/main/docs/PLAYING.md). Prior 0.9.1 developer tools alone are not a playable bundle.
 
 ## macOS and Linux source builds
 
